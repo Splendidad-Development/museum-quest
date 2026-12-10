@@ -40,8 +40,10 @@ it('renders the chamber picker with progress from this game session only', funct
             ->has('chambers', 3)
             ->where('chambers.0.slug', 'sarah')
             ->where('chambers.0.status', 'completed')
+            ->where('chambers.0.is_correct', true)
             ->where('chambers.1.slug', 'fares')
             ->where('chambers.1.status', 'not_started')
+            ->where('chambers.1.is_correct', null)
             ->where('chambers.2.slug', 'amira')
             ->where('chambers.2.status', 'in_progress')
             ->missing('chambers.0.ceramides_ratio')
@@ -68,6 +70,19 @@ it('renders the completion screen once every chamber in the session is finished'
             ->where('results.0.correct_regimen_name', $sarah->correctRegimen->full_name)
             ->where('results.1.chamber.slug', $fares->slug)
             ->where('results.1.is_correct', false)
+        );
+});
+
+it('marks a chamber with a wrong care plan as incorrect on the chamber picker', function () {
+    $chamber = Chamber::factory()->create(['position' => 1]);
+    Chamber::factory()->create(['position' => 2]);
+    $gameSession = GameSession::factory()->create();
+    GameSessionChamber::factory()->for($gameSession)->for($chamber)->completed(isCorrect: false)->create();
+
+    $this->get(route('game-sessions.show', $gameSession))
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('chambers.0.status', 'completed')
+            ->where('chambers.0.is_correct', false)
         );
 });
 

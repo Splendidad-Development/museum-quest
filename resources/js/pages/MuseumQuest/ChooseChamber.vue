@@ -4,12 +4,20 @@ import { store as enterChamber } from '@/actions/App/Http/Controllers/GameChambe
 import ChamberPortrait from '@/components/museum-quest/ChamberPortrait.vue';
 import GameStage from '@/components/museum-quest/GameStage.vue';
 import ScreenHeading from '@/components/museum-quest/ScreenHeading.vue';
-import type { ChamberOption, GameSessionReference } from '@/types';
+import type { ArchVariant, ChamberOption, GameSessionReference } from '@/types';
 
 defineProps<{
     gameSession: GameSessionReference;
     chambers: ChamberOption[];
 }>();
+
+function archVariant(chamber: ChamberOption): ArchVariant {
+    if (chamber.status !== 'completed') {
+        return 'blue';
+    }
+
+    return chamber.is_correct ? 'green' : 'red';
+}
 </script>
 
 <template>
@@ -40,9 +48,7 @@ defineProps<{
                     <ChamberPortrait
                         :character-image="chamber.character_image"
                         :patient-name="chamber.patient_name"
-                        :variant="
-                            chamber.status === 'completed' ? 'green' : 'blue'
-                        "
+                        :variant="archVariant(chamber)"
                         class="transition duration-300 group-enabled:group-hover:-translate-y-2"
                     />
                     <div
@@ -58,9 +64,17 @@ defineProps<{
                         <p class="mt-[5px] text-[21px] font-semibold">
                             <span
                                 v-if="chamber.status === 'completed'"
-                                class="text-quest-success"
+                                :class="
+                                    chamber.is_correct
+                                        ? 'text-quest-success'
+                                        : 'text-quest-danger'
+                                "
                             >
-                                ✓ COMPLETED
+                                {{
+                                    chamber.is_correct
+                                        ? '✓ CORRECT'
+                                        : '! NOT QUITE'
+                                }}
                             </span>
                             <span v-else class="text-quest-mist">
                                 {{ chamber.condition_label }}

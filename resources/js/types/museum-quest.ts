@@ -17,6 +17,8 @@ export type ChamberStatus = 'not_started' | 'in_progress' | 'completed';
 
 export type ChamberOption = Chamber & {
     status: ChamberStatus;
+    /** Null until the chamber's care plan has been chosen. */
+    is_correct: boolean | null;
 };
 
 export type ChamberProgress = {

@@ -58,6 +58,7 @@ class GameSessionController extends Controller
                         ChamberStep::Completed => 'completed',
                         default => 'in_progress',
                     },
+                    'is_correct' => $sessionChambers->get($chamber->id)?->is_correct,
                 ]),
         ]);
     }
