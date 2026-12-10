@@ -27,7 +27,7 @@ class ChamberFactory extends Factory
             'condition_label' => 'MILD TO MODERATE',
             'condition_title' => 'MILD TO MODERATE ECZEMA',
             'symptoms' => [fake()->sentence(), fake()->sentence()],
-            'character_image' => 'images/museum-quest/character-sarah.png',
+            'character_image' => 'images/museum-quest/character-sarah.webp',
             'skin_detail_image' => null,
             'ceramides_ratio' => 3,
             'cholesterol_ratio' => 1,

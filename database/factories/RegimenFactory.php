@@ -25,7 +25,7 @@ class RegimenFactory extends Factory
             'brand_label' => 'QV DERMCARE',
             'name' => str($name)->upper()->toString(),
             'full_name' => 'QV '.str($name)->title()->toString(),
-            'product_images' => ['images/museum-quest/product-dermcare-wash.png'],
+            'product_images' => ['images/museum-quest/product-dermcare-wash.webp'],
         ];
     }
 }

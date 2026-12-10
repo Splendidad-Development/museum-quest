@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { questAssets } from '@/lib/museum-quest';
+import { preloadQuestAssets, questAssets } from '@/lib/museum-quest';
 import DeviceNotices from './DeviceNotices.vue';
 
 withDefaults(defineProps<{ dimmed?: boolean }>(), { dimmed: false });
@@ -43,6 +43,8 @@ onMounted(() => {
     if (playArea.value) {
         resizeObserver.observe(playArea.value);
     }
+
+    preloadQuestAssets();
 });
 
 onBeforeUnmount(() => {
@@ -57,6 +59,7 @@ onBeforeUnmount(() => {
         <img
             :src="questAssets.museumHall"
             alt=""
+            fetchpriority="high"
             class="pointer-events-none absolute inset-0 size-full object-cover"
         />
         <div v-if="dimmed" class="absolute inset-0 bg-black/50" />

@@ -20,7 +20,7 @@ class RegimenSeeder extends Seeder
                 'name' => 'WASH ONLY',
                 'full_name' => 'QV DermCare Wash',
                 'product_images' => [
-                    'images/museum-quest/product-dermcare-wash.png',
+                    'images/museum-quest/product-dermcare-wash.webp',
                 ],
             ],
             [
@@ -30,8 +30,8 @@ class RegimenSeeder extends Seeder
                 'name' => 'WASH + CREAM',
                 'full_name' => 'QV DermCare Wash + Cream',
                 'product_images' => [
-                    'images/museum-quest/product-dermcare-wash.png',
-                    'images/museum-quest/product-dermcare-cream.png',
+                    'images/museum-quest/product-dermcare-wash.webp',
+                    'images/museum-quest/product-dermcare-cream.webp',
                 ],
             ],
             [
@@ -41,8 +41,8 @@ class RegimenSeeder extends Seeder
                 'name' => 'WASH + STING-FREE OINTMENT',
                 'full_name' => 'QV DermCare Wash + Sting-Free Ointment',
                 'product_images' => [
-                    'images/museum-quest/product-dermcare-wash.png',
-                    'images/museum-quest/product-dermcare-sting-free-ointment.png',
+                    'images/museum-quest/product-dermcare-wash.webp',
+                    'images/museum-quest/product-dermcare-sting-free-ointment.webp',
                 ],
             ],
             [
@@ -52,8 +52,8 @@ class RegimenSeeder extends Seeder
                 'name' => 'WASH + CREAM',
                 'full_name' => 'QV Flare Up Wash + Cream',
                 'product_images' => [
-                    'images/museum-quest/product-flare-up-wash.png',
-                    'images/museum-quest/product-flare-up-cream.png',
+                    'images/museum-quest/product-flare-up-wash.webp',
+                    'images/museum-quest/product-flare-up-cream.webp',
                 ],
             ],
         ];
