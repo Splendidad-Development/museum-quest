@@ -21,3 +21,18 @@
     --color-quest-success: #63e0a6;
     --color-quest-danger: #f54f52;
 }
+
+/* Tilts the phone outline on the "rotate your device" prompt. */
+@keyframes quest-rotate {
+    0%,
+    20% {
+        transform: rotate(0deg);
+    }
+    50%,
+    80% {
+        transform: rotate(-90deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}

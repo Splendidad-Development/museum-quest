@@ -42,7 +42,7 @@ function decrease(): void {
         >
             <button
                 type="button"
-                class="flex h-[54px] w-[95px] cursor-pointer items-center justify-center text-[48px] leading-none font-bold text-quest-mist transition hover:text-quest-cream active:scale-90 disabled:cursor-not-allowed disabled:opacity-30"
+                class="relative flex h-[54px] w-[95px] cursor-pointer items-center justify-center text-[48px] leading-none font-bold text-quest-mist transition before:absolute before:-inset-x-[50px] before:-inset-y-[24px] hover:text-quest-cream active:scale-90 disabled:cursor-not-allowed disabled:opacity-30"
                 :aria-label="`Increase ${name.toLowerCase()}`"
                 :disabled="amount >= max"
                 @click="increase"
@@ -58,7 +58,7 @@ function decrease(): void {
             </output>
             <button
                 type="button"
-                class="flex h-[54px] w-[95px] cursor-pointer items-center justify-center text-[48px] leading-none font-bold text-quest-mist transition hover:text-quest-cream active:scale-90 disabled:cursor-not-allowed disabled:opacity-30"
+                class="relative flex h-[54px] w-[95px] cursor-pointer items-center justify-center text-[48px] leading-none font-bold text-quest-mist transition before:absolute before:-inset-x-[50px] before:-inset-y-[24px] hover:text-quest-cream active:scale-90 disabled:cursor-not-allowed disabled:opacity-30"
                 :aria-label="`Decrease ${name.toLowerCase()}`"
                 :disabled="amount <= min"
                 @click="decrease"
