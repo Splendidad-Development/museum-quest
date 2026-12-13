@@ -3,7 +3,7 @@ import type { ArchVariant } from '@/types';
 const assetBase = '/images/museum-quest';
 
 export const questAssets = {
-    museumHall: `${assetBase}/museum-hall.webp`,
+    museumHall: `${assetBase}/museum-hall-wide.webp`,
     goldCta: `${assetBase}/gold-cta.webp`,
     progressHud: `${assetBase}/chamber-progress-hud.webp`,
     clinicalPanel: `${assetBase}/clinical-panel.webp`,
