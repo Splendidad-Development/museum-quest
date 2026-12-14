@@ -102,7 +102,9 @@ class GameSessionChamber extends Model
     public function acknowledgeBriefing(): void
     {
         if ($this->isOnStep(ChamberStep::Briefing)) {
-            $this->update(['step' => ChamberStep::BarrierCode]);
+            $this->update([
+                'step' => $this->chamber->skipsBarrierCode() ? ChamberStep::CarePlan : ChamberStep::BarrierCode,
+            ]);
         }
     }
 

@@ -39,6 +39,10 @@ class GameChamberController extends Controller
             return to_route('game-sessions.show', $gameSession);
         }
 
+        if ($sessionChamber->isOnStep(ChamberStep::BarrierCode) && $chamber->skipsBarrierCode()) {
+            $sessionChamber->update(['step' => ChamberStep::CarePlan]);
+        }
+
         $sharedProps = [
             'gameSession' => ['uuid' => $gameSession->uuid],
             'chamber' => ChamberResource::make($chamber)->resolve(),

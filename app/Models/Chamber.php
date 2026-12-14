@@ -81,6 +81,14 @@ class Chamber extends Model
         return $this->belongsTo(Regimen::class, 'correct_regimen_id');
     }
 
+    /**
+     * Whether this chamber goes straight from the briefing to the care plan.
+     */
+    public function skipsBarrierCode(): bool
+    {
+        return $this->slug === 'amira';
+    }
+
     public function isUnlockedBy(int $ceramides, int $cholesterol, int $freeFattyAcid): bool
     {
         return $ceramides === $this->ceramides_ratio
